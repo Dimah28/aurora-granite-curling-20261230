@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA GRANITE — 4 ends, 6 stones a side, draw / guard / takeout / freeze</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="title-block">
+      <div id="game-title">AURORA GRANITE</div>
+      <div id="game-subtitle">4 ends · 6 stones a side · draw / guard / takeout / freeze · sweep to bend the line</div>
+    </div>
+    <div id="scoreboard" aria-label="Curling scoreboard"></div>
+    <div id="match-status">
+      <div id="end-label">END 1 / 4</div>
+      <div id="hammer-label">HAMMER: YOU 🔨</div>
+      <div id="stones-left">Stones: You ●●●●●● · Skip ○○○○○○</div>
+    </div>
+  </header>
+
+  <main id="rink-wrap">
+    <canvas id="rink" width="1280" height="520"></canvas>
+    <div id="shot-banner"></div>
+    <div id="help-overlay" class="hidden">
+      <h2>How to skip your rink</h2>
+      <p><b>1–4</b> call the shot: Draw, Guard, Takeout, Freeze. <b>Mouse</b> aims — the dotted line is the curl your stone will take.</p>
+      <p><b>Q / E</b> flips the curl (in-turn / out-turn). <b>Hold SPACE</b> to build weight, release to deliver. Or drag the weight bar and press <b>Enter</b>.</p>
+      <p>While your stone slides, <b>hold SPACE or scrub the mouse</b> to sweep: sweeping cuts friction and straightens curl, so the line visibly bends and the stone runs farther.</p>
+      <p>Closest stone to the button scores; every stone of that colour inside the rival's best counts. Blank the end and the hammer stays. Guards in the free-guard zone cannot be removed before the 5th stone. A stone that fails to cross the far hog line is hogged out.</p>
+      <p><b>H</b> help · <b>M</b> mute · <b>R</b> restart match · <b>D</b> demo state</p>
+      <button id="help-close" type="button">Back to the ice</button>
+    </div>
+  </main>
+
+  <footer id="controls">
+    <div id="call-buttons" role="group" aria-label="Shot call">
+      <button type="button" data-call="draw" class="call-btn selected">1 DRAW<span>to the button</span></button>
+      <button type="button" data-call="guard" class="call-btn">2 GUARD<span>front of house</span></button>
+      <button type="button" data-call="takeout" class="call-btn">3 TAKEOUT<span>remove theirs</span></button>
+      <button type="button" data-call="freeze" class="call-btn">4 FREEZE<span>kiss their stone</span></button>
+    </div>
+    <div id="weight-block">
+      <div id="weight-label">WEIGHT <span id="weight-name">draw weight</span></div>
+      <div id="weight-track"><div id="weight-fill"></div><div id="weight-target"></div></div>
+      <div id="weight-hint">hold SPACE, release to deliver</div>
+    </div>
+    <div id="curl-block">
+      <button type="button" id="curl-left">Q ⟲ curl</button>
+      <div id="curl-label">out-turn ↷</div>
+      <button type="button" id="curl-right">curl ⟳ E</button>
+    </div>
+    <div id="action-buttons">
+      <button type="button" id="throw-btn">DELIVER ⏎</button>
+      <button type="button" id="demo-btn">Demo</button>
+      <button type="button" id="help-btn">Help H</button>
+      <button type="button" id="mute-btn">Sound M</button>
+      <button type="button" id="restart-btn">Restart R</button>
+    </div>
+  </footer>
+  <div id="message-line">Your hammer, your house. Call a shot, aim with the mouse, hold SPACE for weight.</div>
+</div>
+<script type="module" src="js/main-game.js"></script>
+</body>
+</html>
